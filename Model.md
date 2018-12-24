@@ -1,5 +1,3 @@
-## Scouting Tables Model
-
 #### A. Goals of the Model
 
 1. This model aims to provide a standard to store, communicate, analyze, version, and archive FRC Scouting Data. The intended end user of this model are strategists, data analysists, and decision making groups of an FRC team that require organized scouting data
