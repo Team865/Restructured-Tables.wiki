@@ -8,4 +8,7 @@ The goals of this new model is to improve upon _[Model 1.0: Dataset-Views-Script
 The core concepts here are the Context, Table, Client, and Adapter
 
 ### Context
-The _Context_ of a set of data is the scope in which the data is most relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year.
+The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts can be defined by many metrics (there is a list below). For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_ to convert between different formats of the data
+
+### Table
+Tables are used to represent specific 
