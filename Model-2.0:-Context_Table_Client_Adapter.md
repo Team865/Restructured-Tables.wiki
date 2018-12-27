@@ -2,6 +2,7 @@ The goals of this newly proposed model is to improve upon _[Model 1.0: Dataset-V
 1. Generify the definitions of the data structure
 2. Better integrate data from other teams and sources. e.g. The Blue Alliance
 3. Hide implementation details from the definition i.e. File structures
+4. Define a good programming interface
 
 ## Table of Contents
 1. [Core Concepts](#core-concepts)
