@@ -23,3 +23,7 @@ Clients are the accessors of the computed data that present it to the user in so
 
 ### Adapter
 Adapters contribute to the actual values of the data using either existing values in the Tables or from another source of input. They can modify the Tables in various ways and is the real "analysis" component of this model. A Context with a data source that does not use Tables always has a delegated adapter to convert the format so that data can be merged together
+
+- Data in one Context is invalid in other contexts unless they are converted with an Adapter to fit the other Context
+- A Context cannot be changed. Any mutations of the data results in a new Context
+- A Context can be "upcast", "downcast", or "merge" into another context for combining data
