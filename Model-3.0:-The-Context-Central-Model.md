@@ -1,4 +1,5 @@
-The goals of this newly proposed model is to improve upon _[Model 1.0: Dataset-Views-Script](Model 1.0: The Dataset_Views_Script Pattern)_ by:
+The goals of this newly proposed model is to improve upon _[[Model 1.0: Instance_Dataset_User_Configuration]]_ and
+_[[Model 2.0: Context_Table_Client_Adapter]]_ by:
 1. Generify the definitions of the data structure
 2. Better integrate data from other teams and sources. e.g. The Blue Alliance
 3. Hide implementation details from the definition i.e. File structures
