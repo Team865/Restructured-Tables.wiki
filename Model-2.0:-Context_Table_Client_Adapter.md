@@ -15,7 +15,7 @@ The goals of this newly proposed model is to improve upon _[Model 1.0: Dataset-V
 
 A Context must:
 1. Provide a set of metrics with their contexual values
-2. Provide a comparision function with any other Context
+2. Provide a comparison function with any other Context
 3. Provide the set of Tables with their respective metrics managed by this Context
 4. lookup an return a Table based on a set of arbitrary metrics
 5. Create a Downcast Context based on table metrics
@@ -35,6 +35,7 @@ A Table must:
 
 A Client must:
 1. Provide its save configuration upon request
+2. Accept its save configuration upon start
 
 ## Adapter
 >Adapters contribute to the actual values of the data using either existing values in the Tables or from another source of input. They can modify the Tables in various ways and is the real "analysis" component of this model. A Context with a data source that does not use Tables always has a delegated adapter to convert the format so that data can be merged together. Data in one Context is invalid in other contexts unless they are converted with an Adapter to fit the other Context
@@ -42,14 +43,14 @@ A Client must:
 An Adapter must:
 1. TODO
 
-## Pipeline
+## Context Pipeline
 >Context pipelines provide of making data available for use, using means of transferring data. For example, a pipeline for The Blue Alliance is resposible for managing the API key and make requests to the server to fetch the data. Another one might be used to store the current data into an USB key. A pipeline takes as an input of what to send or to fetch and then performs the operation on request based on the interface of the target Context. The result is then cached in the Stash of the Context and available for an Adapter to use
 
 A Pipeline must:
 1. TODO
 
-## Provider
->Providers determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, providers can check if there is an USB inserted into the computer that has some data on it. If there is, it checks if there exists an adapter for that context. Finally, it would create the Pipeline to that Context. They could also check for Internet connections, and whether the web site actually has data
+## Context Loader
+> Loaders determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, loaders can check if there is an USB inserted into the computer that has some data on it. If there is, it checks if there exists an adapter for that context. Finally, it would create the Pipeline to that Context. They could also check for Internet connections, and whether the web site actually has data
 
-A Provider must:
-1. TODO
+A Loader must:
+1. Check for available Contexts upon request
