@@ -5,17 +5,6 @@ _[[Model 2.0: Context_Table_Client_Adapter]]_ by:
 1. Hide implementation details from the definition i.e. File structures
 1. Define a versatile, decentralized programming interface
 
-## Data Metrics
-Metrics are used to define the unit of each type of data. They may include:
-1. Team
-1. Match
-1. Alliance
-1. Match Type
-1. Driver Station
-1. Scout
-1. Event
-1. Year
-
 ## Context
 >The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts are defined by a set of metrics. For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_, which are the key to integrating different sets of data. Given two Contexts, A and B, A is a Supercontext of B if its set of metrics is a strict subset of B's metrics. For example, the Context of a year is always a Supercontext of events in that year. Contrarily, A is a Subcontext of B if B is a Supercontext of A. For a Context, the action of converting itself to a Supercontext and Subcontext is called _Upcasting_ and _Downcasting_ respectively
 
@@ -61,3 +50,14 @@ An Adapter must:
 A Client must:
 1. Provide its save configuration upon request
 2. Accept its save configuration upon start
+
+## Data Metrics
+Metrics are used to define the unit of each type of data. They may include:
+1. Team
+1. Match
+1. Alliance
+1. Match Type
+1. Driver Station
+1. Scout
+1. Event
+1. Year
