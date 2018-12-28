@@ -25,8 +25,10 @@ A Context must:
 > Loaders determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, loaders can check if there is an USB inserted into the computer that has some data on it, or if The Blue Alliance is accesible. It would then create and return the Pipeline to that Context. 
 
 A Loader must:
-1. Check for available Contexts upon request
-2. Be able to return a Pipeline based on the requested data
+1. Belong to a Context and holds a reference to it
+1. Use the Context's metrics and tables to determine what data the Context might want
+1. Check the availabilty of those data by converting the requested data in the target format
+1. Be able to return a Pipeline based on the requested data
 
 ## Context Pipeline
 > Context pipelines provide the ability to transfer data via some type of streaming. For example, a pipeline for The Blue Alliance is resposible for managing the API key and make requests to the server to fetch the data. Another one might be used to store the current data into an USB key. A pipeline takes as an input of what to send or to fetch and then performs the operation on request based on the interface of the target Context. The result is then cached in the Stash of the Context and available for an Adapter to use. A Pipeline is always single-directional. They can either _fetch_ data from the _upstream_ or _push_ data to the _downstream_. Pipelines are essential for the system to be decentralized
