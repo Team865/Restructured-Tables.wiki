@@ -16,14 +16,15 @@ _[[Model 2.0: Context_Table_Client_Adapter]]_ by:
 
 A Context must:
 1. Provide a set of metrics with their contexual values
-2. Provide a comparison function with any other Context
-3. Provide the set of Tables with their respective metrics managed by this Context
-4. lookup an return a Table based on a set of arbitrary metrics
-5. Create a Downcast Context based on table metrics
-6. Accept an Adapter to upcast from other Contexts
-7. Retain and manage a set of Pipelines connected to this Context
-8. Provide an interface for Pipelines to cache their data
-9. Manage configuations for the Clients of this Context
+1. Provide a comparison function with any other Context
+1. Provide the set of Tables with their respective metrics managed by this Context
+1. lookup an return a Table based on a set of arbitrary metrics
+1. Be able to determine if an upcast/downcast operation is possible
+1. Create a Downcast Context based on table metrics
+1. Accept an Adapter to upcast from other Contexts
+1. Retain and manage a set of Pipelines connected to this Context
+1. Provide an interface for Pipelines to cache their data
+1. Manage configuations for the Clients of this Context
 
 ## Context Loader
 > Loaders determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, loaders can check if there is an USB inserted into the computer that has some data on it. If there is, it checks if there exists an adapter for that context. Finally, it would create the Pipeline to that Context. They could also check for Internet connections, and whether the web site actually has data
