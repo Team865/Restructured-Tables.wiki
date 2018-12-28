@@ -30,14 +30,14 @@ A Context must:
 A Table must:
 1. TODO
 
-### Client
->Clients are the accessors of the computed data that present it to the user in some way. A client component does not modify the underlying data structure but can build on top of it in some way. Clients interact with the user and are allowed to save their viewing configuration
+## Data Client
+> Clients are the accessors of the computed data that present it to the user in some way. A client component does not modify the underlying data structure but can build on top of it in some way. Clients interact with the user and are allowed to save their viewing configuration
 
 A Client must:
 1. Provide its save configuration upon request
 2. Accept its save configuration upon start
 
-## Adapter
+## Context Adapter
 >Adapters contribute to the actual values of the data using either existing values in the Tables or from another source of input. They can modify the Tables in various ways and is the real "analysis" component of this model. A Context with a data source that does not use Tables always has a delegated adapter to convert the format so that data can be merged together. Data in one Context is invalid in other contexts unless they are converted with an Adapter to fit the other Context
 
 An Adapter must:
