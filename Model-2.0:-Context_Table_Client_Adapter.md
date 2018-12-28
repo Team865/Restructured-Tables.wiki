@@ -16,6 +16,16 @@ The goals of this newly proposed model is to improve upon _[Model 1.0: Dataset-V
 ### Context
 >The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts can be defined by many metrics (there is a list below). For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_, which are the key to integrating different sets of data
 
+A Context must:
+1. Provide a set of metrics with their contexual values
+2. Provide a comparision function with any other Context
+3. Provide the set of Tables with their respective metrics managed by this Context
+4. lookup an return a Table based on a set of arbitrary metrics
+5. Create a Downcast Context based on table metrics
+6. Accept an Adapter to upcast from other Contexts
+7. Retain and manage a set of Pipelines connected to this Context
+8. Manage a set of Stash data saved by the Pipelines
+
 ### Table
 >Tables are used to represent specific entities of data that are part of a Context. A Table is structured as a 2 dimensional data frame with column headers but no specific row index, where the order of both is irrelevant. A Context contains a set of Tables, each with a distinct row type and set of columns (i.e. data points). For example, in the Context of a specific FRC event, there may be a Table for each match in the event, a Table for each team's stats in the event, a Table for each person who was scouting, and a Table for each entry of data (e.g. team per scout per match)
 
