@@ -6,7 +6,7 @@ _[[Model 2.0: Context_Table_Client_Adapter]]_ by:
 1. Define a versatile, decentralized programming interface
 
 ## Context
->The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts are defined by a set of metrics. For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_, which are the key to integrating different sets of data. Given two Contexts, A and B, A is a Supercontext of B if its set of metrics is a strict subset of B's metrics. For example, the Context of a year is always a Supercontext of events in that year. Contrarily, A is a Subcontext of B if B is a Supercontext of A. For a Context, the action of converting itself to a Supercontext and Subcontext is called _Upcasting_ and _Downcasting_ respectively
+> The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts are defined by a set of metrics. For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_, which are the key to integrating different sets of data. Given two Contexts, A and B, A is a Supercontext of B if its set of metrics is a strict subset of B's metrics. For example, the Context of a year is always a Supercontext of events in that year. Contrarily, A is a Subcontext of B if B is a Supercontext of A. For a Context, the action of converting itself to a Supercontext and Subcontext is called _Upcasting_ and _Downcasting_ respectively
 
 A Context must:
 1. Provide a set of metrics with their contexual values
@@ -19,15 +19,17 @@ A Context must:
 1. Retain and manage a set of Pipelines connected to this Context
 1. Provide an interface for Pipelines to cache their data
 1. Manage configuations for the Clients of this Context
+1. Manage a set of Context Loaders
 
 ## Context Loader
-> Loaders determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, loaders can check if there is an USB inserted into the computer that has some data on it. If there is, it checks if there exists an adapter for that context. Finally, it would create the Pipeline to that Context. They could also check for Internet connections, and whether the web site actually has data
+> Loaders determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, loaders can check if there is an USB inserted into the computer that has some data on it, or if The Blue Alliance is accesible. It would then create and return the Pipeline to that Context. 
 
 A Loader must:
 1. Check for available Contexts upon request
+2. Be able to return a Pipeline based on the requested data
 
 ## Context Pipeline
->Context pipelines provide of making data available for use, using means of transferring data. For example, a pipeline for The Blue Alliance is resposible for managing the API key and make requests to the server to fetch the data. Another one might be used to store the current data into an USB key. A pipeline takes as an input of what to send or to fetch and then performs the operation on request based on the interface of the target Context. The result is then cached in the Stash of the Context and available for an Adapter to use
+> Context pipelines provide the ability to transfer data via some type of streaming. For example, a pipeline for The Blue Alliance is resposible for managing the API key and make requests to the server to fetch the data. Another one might be used to store the current data into an USB key. A pipeline takes as an input of what to send or to fetch and then performs the operation on request based on the interface of the target Context. The result is then cached in the Stash of the Context and available for an Adapter to use. A Pipeline is always single-directional. They can either _fetch_ data from the _upstream_ or _push_ data to the _downstream_. Pipelines are essential for the system to be decentralized
 
 A Pipeline must:
 1. TODO
