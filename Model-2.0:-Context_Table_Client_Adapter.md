@@ -5,15 +5,12 @@ The goals of this newly proposed model is to improve upon _[Model 1.0: Dataset-V
 4. Define a versatile, decentralized programming interface
 
 ## Table of Contents
-1. [Core Concepts](#core-concepts)
-   1. [Context](#context)
-   2. [Table](#table)
-   3. [Client](#client)
-   4. [Adapter](#adapter)
+1. [Context](#context)
+2. [Table](#table)
+3. [Client](#client)
+4. [Adapter](#adapter)
 
-## Core Concepts
-
-### Context
+## Context
 >The _Context_ of a set of data is the scope and state in which the data is relevant for a specific analysis. For example, to find out how some teams are performing at a specific event, the context would be that event, whereas to find out how they performed in the entire season, the context would be the year. Contexts can be defined by many metrics (there is a list below). For example, they could be analyzing a district, an alliance, a set of scouts, etc. A Context will always have a _Data Source_, a _Version_, and a delegated _Adapter_, which are the key to integrating different sets of data
 
 A Context must:
@@ -27,7 +24,7 @@ A Context must:
 8. Provide an interface for Pipelines to cache their data
 9. Manage configuations for the Clients of this Context
 
-### Table
+## Table
 >Tables are used to represent specific entities of data that are part of a Context. A Table is structured as a 2 dimensional data frame with column headers but no specific row index, where the order of both is irrelevant. A Context contains a set of Tables, each with a distinct row type and set of columns (i.e. data points). For example, in the Context of a specific FRC event, there may be a Table for each match in the event, a Table for each team's stats in the event, a Table for each person who was scouting, and a Table for each entry of data (e.g. team per scout per match)
 
 A Table must:
@@ -39,19 +36,19 @@ A Table must:
 A Client must:
 1. Provide its save configuration upon request
 
-### Adapter
+## Adapter
 >Adapters contribute to the actual values of the data using either existing values in the Tables or from another source of input. They can modify the Tables in various ways and is the real "analysis" component of this model. A Context with a data source that does not use Tables always has a delegated adapter to convert the format so that data can be merged together. Data in one Context is invalid in other contexts unless they are converted with an Adapter to fit the other Context
 
 An Adapter must:
 1. TODO
 
-### Pipeline
+## Pipeline
 >Context pipelines provide of making data available for use, using means of transferring data. For example, a pipeline for The Blue Alliance is resposible for managing the API key and make requests to the server to fetch the data. Another one might be used to store the current data into an USB key. A pipeline takes as an input of what to send or to fetch and then performs the operation on request based on the interface of the target Context. The result is then cached in the Stash of the Context and available for an Adapter to use
 
 A Pipeline must:
 1. TODO
 
-### Provider
+## Provider
 >Providers determine for the user whether there are some other Contexts available for use upon request. When they do, they are able to return a pipeline and adapter for those Context. For example, providers can check if there is an USB inserted into the computer that has some data on it. If there is, it checks if there exists an adapter for that context. Finally, it would create the Pipeline to that Context. They could also check for Internet connections, and whether the web site actually has data
 
 A Provider must:
