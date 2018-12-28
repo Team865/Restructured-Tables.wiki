@@ -49,7 +49,7 @@ An Adapter must:
 1. TODO
 
 ## Data Client
-> Clients are the accessors of the computed data that present it to the user in some way. A client component does not modify the underlying data structure but can build on top of it in some way. Clients interact with the user and are allowed to save their viewing configuration
+> Clients are the accessors of the computed data that present it to the user in some way. A client component does not modify the underlying data structure but can build on top of it in some way. Clients interact with the user and are allowed to save their viewing configuration. However, this data cannot be transferred using Pipelines because they have an arbitrary format based on what client it is
 
 A Client must:
 1. Provide its save configuration upon request
